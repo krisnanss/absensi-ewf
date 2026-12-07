@@ -307,7 +307,7 @@ class AttendanceController extends Controller
 
         $path = $folder . '/' . $fileName;
 
-        Storage::disk('public')->put($path, $imageData);
+        Storage::disk(config('attendance.disk'))->put($path, $imageData);
 
         return $path;
     }

@@ -14,9 +14,11 @@ class DeleteDailyAttendancePhotos extends Command
 
     public function handle(): int
     {
-        $today = now()->toDateString();
+        $disk = Storage::disk(config('attendance.disk'));
+        $retentionDays = (int) config('attendance.retention_days', 1);
+        $cutoffDate = now()->subDays($retentionDays - 1)->toDateString();
 
-        $attendances = Attendance::whereDate('attendance_date', '<', $today)
+        $attendances = Attendance::whereDate('attendance_date', '<', $cutoffDate)
             ->where(function ($query) {
                 $query->whereNotNull('check_in_photo')
                     ->orWhereNotNull('check_out_photo');
@@ -26,13 +28,13 @@ class DeleteDailyAttendancePhotos extends Command
         $deletedCount = 0;
 
         foreach ($attendances as $attendance) {
-            if ($attendance->check_in_photo && Storage::disk('public')->exists($attendance->check_in_photo)) {
-                Storage::disk('public')->delete($attendance->check_in_photo);
+            if ($attendance->check_in_photo && $disk->exists($attendance->check_in_photo)) {
+                $disk->delete($attendance->check_in_photo);
                 $deletedCount++;
             }
 
-            if ($attendance->check_out_photo && Storage::disk('public')->exists($attendance->check_out_photo)) {
-                Storage::disk('public')->delete($attendance->check_out_photo);
+            if ($attendance->check_out_photo && $disk->exists($attendance->check_out_photo)) {
+                $disk->delete($attendance->check_out_photo);
                 $deletedCount++;
             }
 

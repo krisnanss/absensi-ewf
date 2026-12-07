@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AttendancePhotoController;
 
 use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\AttendanceController as AdminAttendanceController;
@@ -46,6 +47,10 @@ Route::middleware('office.network')->group(function () {
 
         Route::get('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
         Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+        Route::get('/attendance-photos/{attendance}/{type}', [AttendancePhotoController::class, 'show'])
+            ->where('type', 'check-in|check-out')
+            ->name('attendance-photos.show');
 
         Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
             Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
