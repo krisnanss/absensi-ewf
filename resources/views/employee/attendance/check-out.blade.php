@@ -48,10 +48,14 @@
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3">Kamera Realtime</h5>
 
-                    <div class="camera-box mb-3">
-                        <video id="video" autoplay playsinline></video>
+                    <div class="camera-box mb-3" id="cameraBox">
+                        <video id="video" autoplay muted playsinline></video>
                         <canvas id="canvas" style="display: none;"></canvas>
                         <img id="preview" style="display: none;" alt="Preview Foto">
+                        <div class="face-guide" id="faceGuide" aria-hidden="true">
+                            <div class="face-frame"></div>
+                            <p class="face-guide-text">Posisikan wajah di dalam bingkai</p>
+                        </div>
                     </div>
 
                     <div class="d-flex flex-wrap gap-2">
@@ -154,6 +158,7 @@
             background: #020617;
             border-radius: 22px;
             overflow: hidden;
+            position: relative;
             min-height: 360px;
             display: flex;
             align-items: center;
@@ -165,6 +170,51 @@
             width: 100%;
             height: 360px;
             object-fit: cover;
+        }
+
+        .camera-box video {
+            transform: scaleX(-1);
+        }
+
+        .camera-box img {
+            object-fit: contain;
+        }
+
+        .face-guide {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .camera-box.camera-active .face-guide {
+            display: flex;
+        }
+
+        .face-frame {
+            height: min(76%, 280px);
+            aspect-ratio: 3 / 4;
+            box-sizing: border-box;
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.58);
+        }
+
+        .face-guide-text {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            margin: 0;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
         }
 
         @media (max-width: 576px) {
@@ -183,6 +233,8 @@
         const video = document.getElementById('video');
         const canvas = document.getElementById('canvas');
         const preview = document.getElementById('preview');
+        const cameraBox = document.getElementById('cameraBox');
+        const faceFrame = document.querySelector('.face-frame');
 
         const startCameraBtn = document.getElementById('startCamera');
         const capturePhotoBtn = document.getElementById('capturePhoto');
@@ -227,6 +279,7 @@
                 video.srcObject = stream;
                 video.style.display = 'block';
                 preview.style.display = 'none';
+                cameraBox.classList.add('camera-active');
 
                 capturePhotoBtn.disabled = false;
                 capturePhotoBtn.style.display = 'inline-block';
@@ -249,14 +302,40 @@
                 return;
             }
 
-            const maxWidth = 720;
-            const scale = maxWidth / video.videoWidth;
+            const cameraRect = cameraBox.getBoundingClientRect();
+            const frameRect = faceFrame.getBoundingClientRect();
+            const coverScale = Math.max(
+                cameraRect.width / video.videoWidth,
+                cameraRect.height / video.videoHeight
+            );
+            const renderedWidth = video.videoWidth * coverScale;
+            const renderedHeight = video.videoHeight * coverScale;
+            const offsetX = (cameraRect.width - renderedWidth) / 2;
+            const offsetY = (cameraRect.height - renderedHeight) / 2;
 
-            canvas.width = maxWidth;
-            canvas.height = video.videoHeight * scale;
+            const sourceX = (frameRect.left - cameraRect.left - offsetX) / coverScale;
+            const sourceY = (frameRect.top - cameraRect.top - offsetY) / coverScale;
+            const sourceWidth = frameRect.width / coverScale;
+            const sourceHeight = frameRect.height / coverScale;
+
+            const outputWidth = 720;
+            const outputHeight = 960;
+
+            canvas.width = outputWidth;
+            canvas.height = outputHeight;
 
             const context = canvas.getContext('2d');
-            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            context.drawImage(
+                video,
+                sourceX,
+                sourceY,
+                sourceWidth,
+                sourceHeight,
+                0,
+                0,
+                outputWidth,
+                outputHeight
+            );
 
             const imageData = canvas.toDataURL('image/jpeg', 0.75);
 
@@ -265,6 +344,7 @@
 
             preview.style.display = 'block';
             video.style.display = 'none';
+            cameraBox.classList.remove('camera-active');
 
             capturePhotoBtn.style.display = 'none';
             retakePhotoBtn.style.display = 'inline-block';

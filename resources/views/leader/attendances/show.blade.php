@@ -234,10 +234,15 @@
                             <h5 class="fw-bold mb-3">Foto Check-in</h5>
 
                             @if ($attendance->check_in_photo)
-                                <img src="{{ asset('storage/' . $attendance->check_in_photo) }}"
+                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-in']) }}"
                                      class="img-fluid rounded-4 border mb-3"
                                      alt="Foto Check-in"
-                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;">
+                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="bg-light rounded-4 align-items-center justify-content-center mb-3 text-center px-3"
+                                     style="height: 260px; display: none;">
+                                    <span class="text-muted">Foto check-in sudah tidak tersedia.</span>
+                                </div>
                             @else
                                 <div class="bg-light rounded-4 d-flex align-items-center justify-content-center mb-3 text-center px-3"
                                      style="height: 260px;">
@@ -273,10 +278,15 @@
                             <h5 class="fw-bold mb-3">Foto Check-out</h5>
 
                             @if ($attendance->check_out_photo)
-                                <img src="{{ asset('storage/' . $attendance->check_out_photo) }}"
+                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-out']) }}"
                                      class="img-fluid rounded-4 border mb-3"
                                      alt="Foto Check-out"
-                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;">
+                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="bg-light rounded-4 align-items-center justify-content-center mb-3 text-center px-3"
+                                     style="height: 260px; display: none;">
+                                    <span class="text-muted">Foto check-out belum tersedia atau sudah dihapus.</span>
+                                </div>
                             @else
                                 <div class="bg-light rounded-4 d-flex align-items-center justify-content-center mb-3 text-center px-3"
                                      style="height: 260px;">

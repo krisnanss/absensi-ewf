@@ -95,7 +95,9 @@
                             <th>Divisi</th>
                             <th>Tanggal</th>
                             <th>Check-in</th>
+                            <th>Foto Masuk</th>
                             <th>Check-out</th>
+                            <th>Foto Pulang</th>
                             <th>Status</th>
                             <th class="text-end">Aksi</th>
                         </tr>
@@ -130,7 +132,49 @@
                                 </td>
 
                                 <td>
+                                    @if ($attendance->check_in_photo)
+                                        <span class="photo-thumb-wrap">
+                                            <button type="button" class="btn p-0 border-0 bg-transparent"
+                                                    data-bs-toggle="modal" data-bs-target="#attendancePhotoModal"
+                                                    data-photo-url="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-in']) }}"
+                                                    data-photo-title="Foto Masuk - {{ $attendance->user->name ?? 'Karyawan' }}"
+                                                    aria-label="Lihat foto masuk {{ $attendance->user->name ?? 'karyawan' }}">
+                                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-in']) }}"
+                                                     alt="Foto Masuk" class="rounded-3 border"
+                                                     style="width: 56px; height: 72px; object-fit: cover;"
+                                                     onerror="this.closest('.photo-thumb-wrap').classList.add('photo-missing');">
+                                            </button>
+                                            <span class="text-muted small photo-missing-label">Tidak tersedia</span>
+                                        </span>
+                                    @else
+                                        <span class="text-muted small">Tidak tersedia</span>
+                                    @endif
+                                </td>
+
+                                <td>
                                     {{ $attendance->check_out_time ? $attendance->check_out_time . ' WIB' : '-' }}
+                                </td>
+
+                                <td>
+                                    @if ($attendance->check_out_photo)
+                                        <span class="photo-thumb-wrap">
+                                            <button type="button" class="btn p-0 border-0 bg-transparent"
+                                                    data-bs-toggle="modal" data-bs-target="#attendancePhotoModal"
+                                                    data-photo-url="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-out']) }}"
+                                                    data-photo-title="Foto Pulang - {{ $attendance->user->name ?? 'Karyawan' }}"
+                                                    aria-label="Lihat foto pulang {{ $attendance->user->name ?? 'karyawan' }}">
+                                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-out']) }}"
+                                                     alt="Foto Pulang" class="rounded-3 border"
+                                                     style="width: 56px; height: 72px; object-fit: cover;"
+                                                     onerror="this.closest('.photo-thumb-wrap').classList.add('photo-missing');">
+                                            </button>
+                                            <span class="text-muted small photo-missing-label">Tidak tersedia</span>
+                                        </span>
+                                    @elseif (!$attendance->check_out_time)
+                                        <span class="text-muted small">Belum check-out</span>
+                                    @else
+                                        <span class="text-muted small">Tidak tersedia</span>
+                                    @endif
                                 </td>
 
                                 <td>
@@ -165,7 +209,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center text-muted py-5">
+                                <td colspan="10" class="text-center text-muted py-5">
                                     Belum ada data absensi.
                                 </td>
                             </tr>
@@ -179,4 +223,50 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="attendancePhotoModal" tabindex="-1" aria-labelledby="attendancePhotoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="attendancePhotoModalLabel">Foto Absensi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body pt-0 text-center">
+                    <img src="" id="attendancePhotoModalImage" class="img-fluid rounded-4"
+                         alt="Foto Absensi" style="max-height: 75vh; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .photo-missing-label {
+            display: none;
+        }
+
+        .photo-thumb-wrap.photo-missing button {
+            display: none;
+        }
+
+        .photo-thumb-wrap.photo-missing .photo-missing-label {
+            display: inline;
+        }
+    </style>
+
+    <script>
+        const attendancePhotoModal = document.getElementById('attendancePhotoModal');
+        const attendancePhotoModalImage = document.getElementById('attendancePhotoModalImage');
+        const attendancePhotoModalLabel = document.getElementById('attendancePhotoModalLabel');
+
+        attendancePhotoModal.addEventListener('show.bs.modal', function (event) {
+            const trigger = event.relatedTarget;
+            attendancePhotoModalImage.src = trigger.getAttribute('data-photo-url');
+            attendancePhotoModalLabel.textContent = trigger.getAttribute('data-photo-title');
+        });
+
+        attendancePhotoModal.addEventListener('hidden.bs.modal', function () {
+            attendancePhotoModalImage.src = '';
+            attendancePhotoModalLabel.textContent = 'Foto Absensi';
+        });
+    </script>
 @endsection
