@@ -36,13 +36,6 @@
         </div>
     @endif
 
-    @if (session('warning'))
-        <div class="alert alert-warning rounded-4 border-0 shadow-sm mb-4">
-            <i class="bi bi-exclamation-triangle-fill me-1"></i>
-            {{ session('warning') }}
-        </div>
-    @endif
-
     @if ($errors->any())
         <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4">
             <div class="fw-bold mb-1">
@@ -112,51 +105,14 @@
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Email</label>
 
-                        <div class="input-group">
-                            <input type="email"
-                                   name="email"
-                                   id="emailInput"
-                                   class="form-control rounded-start-4 @error('email') is-invalid @enderror"
-                                   value="{{ old('email', $user->email) }}">
-
-                            <button type="button"
-                                    class="btn btn-primary rounded-end-4"
-                                    id="sendOtpButton">
-                                <i class="bi bi-shield-lock-fill me-1"></i>
-                                Kirim OTP
-                            </button>
-                        </div>
+                        <input type="email"
+                               class="form-control rounded-4"
+                               value="{{ $user->email }}"
+                               readonly>
 
                         <small class="text-muted d-block mt-2">
-                            Jika email diubah, klik Kirim OTP. Kode OTP akan dikirim ke email lama sebagai verifikasi keamanan.
+                            Untuk mengubah email, hubungi admin.
                         </small>
-
-                        @error('email')
-                            <div class="invalid-feedback d-block">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label fw-semibold">Kode OTP Email Lama</label>
-                        <input type="text"
-                               name="email_otp"
-                               class="form-control rounded-4 @error('email_otp') is-invalid @enderror"
-                               value="{{ old('email_otp') }}"
-                               maxlength="6"
-                               inputmode="numeric"
-                               placeholder="Masukkan 6 digit kode OTP">
-
-                        <small class="text-muted d-block mt-2">
-                            Kosongkan jika email tidak diubah.
-                        </small>
-
-                        @error('email_otp')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
                     </div>
 
                     @if ($profileInfo)
@@ -206,36 +162,6 @@
                     </button>
                 </div>
             </form>
-
-            <form id="sendEmailOtpForm" action="{{ route('profile.email.sendOtp') }}" method="POST" style="display: none;">
-                @csrf
-                <input type="hidden" name="email" id="otpEmailInput">
-            </form>
         </div>
     </div>
-
-    <script>
-        const emailInput = document.getElementById('emailInput');
-        const otpEmailInput = document.getElementById('otpEmailInput');
-        const sendOtpButton = document.getElementById('sendOtpButton');
-        const sendEmailOtpForm = document.getElementById('sendEmailOtpForm');
-
-        if (emailInput && otpEmailInput && sendOtpButton && sendEmailOtpForm) {
-            sendOtpButton.addEventListener('click', function () {
-                const emailValue = emailInput.value.trim();
-
-                if (!emailValue) {
-                    alert('Email baru wajib diisi sebelum mengirim OTP.');
-                    return;
-                }
-
-                otpEmailInput.value = emailValue;
-
-                sendOtpButton.disabled = true;
-                sendOtpButton.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Mengirim...';
-
-                sendEmailOtpForm.submit();
-            });
-        }
-    </script>
 @endsection

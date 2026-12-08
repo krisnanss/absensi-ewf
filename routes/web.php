@@ -33,7 +33,6 @@ Route::middleware('office.network')->group(function () {
         Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 
         Route::get('/forgot-password', [ForgotPasswordController::class, 'showRequest'])->name('password.request');
-        Route::post('/forgot-password', [ForgotPasswordController::class, 'sendTemporaryPassword'])->name('password.email');
     });
 
     Route::middleware('auth')->group(function () {
@@ -42,8 +41,6 @@ Route::middleware('office.network')->group(function () {
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
         Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
-        Route::post('/profile/email/send-otp', [ProfileController::class, 'sendEmailOtp'])
-            ->name('profile.email.sendOtp');
 
         Route::get('/profile/password', [ProfileController::class, 'password'])->name('profile.password');
         Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');

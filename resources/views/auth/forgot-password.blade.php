@@ -391,30 +391,30 @@
                     </h1>
 
                     <p class="brand-subtitle">
-                        Halaman ini digunakan untuk membantu pengguna mendapatkan password sementara
-                        apabila tidak dapat masuk ke sistem absensi PT. Equity World Futures Surabaya.
+                        Apabila tidak dapat masuk ke sistem absensi PT. Equity World Futures Surabaya,
+                        ajukan pemulihan password kepada admin sistem.
                     </p>
 
                     <div class="feature-list">
                         <div class="feature-item">
                             <div class="feature-icon">
-                                <i class="bi bi-envelope-check-fill"></i>
+                                <i class="bi bi-person-fill-gear"></i>
                             </div>
-                            <span>Password sementara dikirim ke email terdaftar</span>
+                            <span>Admin mengatur ulang password akun Anda</span>
                         </div>
 
                         <div class="feature-item">
                             <div class="feature-icon">
                                 <i class="bi bi-shield-lock-fill"></i>
                             </div>
-                            <span>Gunakan email resmi yang terdaftar pada sistem</span>
+                            <span>Login menggunakan password baru dari admin</span>
                         </div>
 
                         <div class="feature-item">
                             <div class="feature-icon">
                                 <i class="bi bi-key-fill"></i>
                             </div>
-                            <span>Segera ganti password setelah berhasil login</span>
+                            <span>Ganti password di menu Profil &gt; Ubah Password</span>
                         </div>
                     </div>
                 </div>
@@ -436,75 +436,23 @@
 
                     <h2 class="login-heading">Lupa Password</h2>
                     <p class="login-description">
-                        Masukkan email yang terdaftar. Sistem akan mengirimkan password sementara ke email tersebut.
+                        Pemulihan password dilakukan oleh admin. Sistem tidak mengirim email reset password.
                     </p>
-
-                    @if (session('success'))
-                        <div class="alert alert-success border-0 shadow-sm mb-3">
-                            <i class="bi bi-check-circle-fill me-1"></i>
-                            {{ session('success') }}
-                        </div>
-                    @endif
-
-                    @if (session('warning'))
-                        <div class="alert alert-warning border-0 shadow-sm mb-3">
-                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                            {{ session('warning') }}
-                        </div>
-                    @endif
-
-                    @if (session('error'))
-                        <div class="alert alert-danger border-0 shadow-sm mb-3">
-                            <i class="bi bi-x-circle-fill me-1"></i>
-                            {{ session('error') }}
-                        </div>
-                    @endif
-
-                    @if ($errors->any())
-                        <div class="alert alert-danger border-0 shadow-sm mb-3">
-                            <i class="bi bi-x-circle-fill me-1"></i>
-                            {{ $errors->first() }}
-                        </div>
-                    @endif
-
-                    <form action="{{ route('password.email') }}" method="POST">
-                        @csrf
-
-                        <div class="mb-4">
-                            <label for="email" class="form-label fw-semibold">Email Terdaftar</label>
-                            <div class="input-group-custom">
-                                <i class="bi bi-envelope-fill input-icon"></i>
-                                <input type="email"
-                                       id="email"
-                                       name="email"
-                                       class="form-control @error('email') is-invalid @enderror"
-                                       value="{{ old('email') }}"
-                                       placeholder="Masukkan email"
-                                       autocomplete="email"
-                                       required
-                                       autofocus>
-                            </div>
-
-                            @error('email')
-                                <div class="invalid-feedback d-block">
-                                    {{ $message }}
-                                </div>
-                            @enderror
-                        </div>
-
-                        <button type="submit" class="btn btn-login">
-                            <i class="bi bi-send-fill me-1"></i>
-                            Kirim Password Sementara
-                        </button>
-                    </form>
 
                     <div class="security-note">
                         <i class="bi bi-info-circle-fill me-1"></i>
-                        Pastikan email yang dimasukkan sesuai dengan akun yang terdaftar pada sistem.
+                        <strong>Langkah pemulihan:</strong>
+                        <ol class="mb-0 mt-2 ps-3">
+                            <li>Hubungi admin sistem untuk meminta pengaturan ulang password.</li>
+                            <li>Admin akan memberikan password baru kepada Anda.</li>
+                            <li>Login menggunakan password baru tersebut.</li>
+                            <li>Segera ganti password di menu <strong>Profil &gt; Ubah Password</strong>.</li>
+                        </ol>
                     </div>
 
                     <div class="back-login-wrapper">
-                        <a href="{{ route('login') }}" class="forgot-link">
+                        <a href="{{ route('login') }}"
+                           class="btn btn-login w-100 d-flex align-items-center justify-content-center">
                             <i class="bi bi-arrow-left me-1"></i>
                             Kembali ke Login
                         </a>
