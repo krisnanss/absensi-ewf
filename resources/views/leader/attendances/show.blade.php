@@ -166,27 +166,7 @@
                             <small class="text-muted d-block">Status Absensi</small>
 
                             <div class="mt-1">
-                                @if (($attendance->verification_status ?? 'valid') === 'ditolak')
-                                    <span class="badge rounded-pill bg-dark px-3 py-2">
-                                        Ditolak
-                                    </span>
-                                @elseif ($attendance->status === 'terlambat')
-                                    <span class="badge rounded-pill bg-danger px-3 py-2">
-                                        Terlambat
-                                    </span>
-                                @elseif ($attendance->check_out_time)
-                                    <span class="badge rounded-pill badge-soft-success px-3 py-2">
-                                        Selesai
-                                    </span>
-                                @elseif ($attendance->check_in_time)
-                                    <span class="badge rounded-pill badge-soft-primary px-3 py-2">
-                                        Sudah Check-in
-                                    </span>
-                                @else
-                                    <span class="badge rounded-pill badge-soft-warning px-3 py-2">
-                                        Belum Lengkap
-                                    </span>
-                                @endif
+                                @include('partials.attendance-status-badge', ['attendance' => $attendance])
                             </div>
 
                             @if (($attendance->verification_status ?? 'valid') === 'ditolak')
@@ -229,91 +209,27 @@
 
             <div class="row g-4">
                 <div class="col-md-6">
-                    <div class="card table-card h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-3">Foto Check-in</h5>
-
-                            @if ($attendance->check_in_photo)
-                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-in']) }}"
-                                     class="img-fluid rounded-4 border mb-3"
-                                     alt="Foto Check-in"
-                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="bg-light rounded-4 align-items-center justify-content-center mb-3 text-center px-3"
-                                     style="height: 260px; display: none;">
-                                    <span class="text-muted">Foto check-in sudah tidak tersedia.</span>
-                                </div>
-                            @else
-                                <div class="bg-light rounded-4 d-flex align-items-center justify-content-center mb-3 text-center px-3"
-                                     style="height: 260px;">
-                                    <span class="text-muted">Foto check-in sudah tidak tersedia.</span>
-                                </div>
-                            @endif
-
-                            <small class="text-muted d-block">Koordinat Check-in</small>
-                            <div class="fw-semibold mb-3">
-                                {{ $attendance->check_in_latitude ?? '-' }},
-                                {{ $attendance->check_in_longitude ?? '-' }}
-                            </div>
-
-                            @if ($attendance->check_in_latitude && $attendance->check_in_longitude)
-                                <a href="https://www.google.com/maps?q={{ $attendance->check_in_latitude }},{{ $attendance->check_in_longitude }}"
-                                   target="_blank"
-                                   class="btn btn-primary rounded-pill px-4">
-                                    <i class="bi bi-geo-alt me-1"></i>
-                                    Lihat Lokasi Check-in
-                                </a>
-                            @else
-                                <button class="btn btn-light rounded-pill px-4" disabled>
-                                    Lokasi Tidak Tersedia
-                                </button>
-                            @endif
-                        </div>
-                    </div>
+                    @include('partials.attendance-photo-card', [
+                        'attendance' => $attendance,
+                        'type' => 'check-in',
+                        'title' => 'Foto Check-in',
+                        'photo' => 'check_in_photo',
+                        'latitude' => $attendance->check_in_latitude,
+                        'longitude' => $attendance->check_in_longitude,
+                        'locationLabel' => 'Lihat Lokasi Check-in',
+                    ])
                 </div>
 
                 <div class="col-md-6">
-                    <div class="card table-card h-100">
-                        <div class="card-body p-4">
-                            <h5 class="fw-bold mb-3">Foto Check-out</h5>
-
-                            @if ($attendance->check_out_photo)
-                                <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-out']) }}"
-                                     class="img-fluid rounded-4 border mb-3"
-                                     alt="Foto Check-out"
-                                     style="width: 100%; height: 260px; object-fit: contain; background: #f8fafc;"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="bg-light rounded-4 align-items-center justify-content-center mb-3 text-center px-3"
-                                     style="height: 260px; display: none;">
-                                    <span class="text-muted">Foto check-out belum tersedia atau sudah dihapus.</span>
-                                </div>
-                            @else
-                                <div class="bg-light rounded-4 d-flex align-items-center justify-content-center mb-3 text-center px-3"
-                                     style="height: 260px;">
-                                    <span class="text-muted">Foto check-out belum tersedia atau sudah dihapus.</span>
-                                </div>
-                            @endif
-
-                            <small class="text-muted d-block">Koordinat Check-out</small>
-                            <div class="fw-semibold mb-3">
-                                {{ $attendance->check_out_latitude ?? '-' }},
-                                {{ $attendance->check_out_longitude ?? '-' }}
-                            </div>
-
-                            @if ($attendance->check_out_latitude && $attendance->check_out_longitude)
-                                <a href="https://www.google.com/maps?q={{ $attendance->check_out_latitude }},{{ $attendance->check_out_longitude }}"
-                                   target="_blank"
-                                   class="btn btn-primary rounded-pill px-4">
-                                    <i class="bi bi-geo-alt me-1"></i>
-                                    Lihat Lokasi Check-out
-                                </a>
-                            @else
-                                <button class="btn btn-light rounded-pill px-4" disabled>
-                                    Lokasi Tidak Tersedia
-                                </button>
-                            @endif
-                        </div>
-                    </div>
+                    @include('partials.attendance-photo-card', [
+                        'attendance' => $attendance,
+                        'type' => 'check-out',
+                        'title' => 'Foto Check-out',
+                        'photo' => 'check_out_photo',
+                        'latitude' => $attendance->check_out_latitude,
+                        'longitude' => $attendance->check_out_longitude,
+                        'locationLabel' => 'Lihat Lokasi Check-out',
+                    ])
                 </div>
             </div>
 

@@ -53,9 +53,8 @@
                         <canvas id="canvas" style="display: none;"></canvas>
                         <img id="preview" style="display: none;" alt="Preview Foto">
                         <div class="face-guide" id="faceGuide" aria-hidden="true">
-                            <div class="photo-frame-guide"></div>
-                            <div class="head-guide"></div>
-                            <p class="face-guide-text">Arahkan wajah ke kamera dan pastikan bahu ikut terlihat.</p>
+                            <div class="face-oval"></div>
+                            <p class="face-guide-text">Posisikan wajah di dalam oval dan pastikan bahu ikut terlihat.</p>
                         </div>
                     </div>
 
@@ -196,33 +195,17 @@
             display: flex;
         }
 
-        .photo-frame-guide {
+        .face-oval {
             position: absolute;
-            height: min(76%, 276px);
-            aspect-ratio: 3 / 4;
             top: 50%;
             left: 50%;
+            width: 24%;
+            height: 75%;
             transform: translate(-50%, -50%);
             box-sizing: border-box;
-            border: 2px solid rgba(255, 255, 255, 0.95);
-            border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(0, 0, 0, 0.35) inset,
-                0 8px 24px rgba(0, 0, 0, 0.35);
-            background: rgba(2, 6, 23, 0.18);
-        }
-
-        .photo-frame-guide::after {
-            content: "";
-            position: absolute;
-            top: 14px;
-            left: 50%;
-            width: 72px;
-            height: 8px;
-            transform: translateX(-50%);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.35);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .camera-box::after {
@@ -286,7 +269,6 @@
         const canvas = document.getElementById('canvas');
         const preview = document.getElementById('preview');
         const cameraBox = document.getElementById('cameraBox');
-        const photoFrame = document.querySelector('.photo-frame-guide');
 
         const startCameraBtn = document.getElementById('startCamera');
         const capturePhotoBtn = document.getElementById('capturePhoto');
@@ -354,21 +336,23 @@
                 return;
             }
 
-            const cameraRect = cameraBox.getBoundingClientRect();
-            const frameRect = photoFrame.getBoundingClientRect();
-            const coverScale = Math.max(
-                cameraRect.width / video.videoWidth,
-                cameraRect.height / video.videoHeight
-            );
-            const renderedWidth = video.videoWidth * coverScale;
-            const renderedHeight = video.videoHeight * coverScale;
-            const offsetX = (cameraRect.width - renderedWidth) / 2;
-            const offsetY = (cameraRect.height - renderedHeight) / 2;
+            const videoWidth = video.videoWidth;
+            const videoHeight = video.videoHeight;
+            const targetRatio = 3 / 4;
 
-            const sourceX = (frameRect.left - cameraRect.left - offsetX) / coverScale;
-            const sourceY = (frameRect.top - cameraRect.top - offsetY) / coverScale;
-            const sourceWidth = frameRect.width / coverScale;
-            const sourceHeight = frameRect.height / coverScale;
+            let sourceX, sourceY, sourceWidth, sourceHeight;
+
+            if (videoWidth / videoHeight > targetRatio) {
+                sourceHeight = videoHeight;
+                sourceWidth = sourceHeight * 3 / 4;
+                sourceX = (videoWidth - sourceWidth) / 2;
+                sourceY = 0;
+            } else {
+                sourceWidth = videoWidth;
+                sourceHeight = sourceWidth * 4 / 3;
+                sourceX = 0;
+                sourceY = (videoHeight - sourceHeight) / 2;
+            }
 
             const outputWidth = 720;
             const outputHeight = 960;

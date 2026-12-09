@@ -131,8 +131,7 @@
                                                     data-photo-title="Foto Masuk - {{ $attendance->user->name ?? 'Karyawan' }}"
                                                     aria-label="Lihat foto masuk {{ $attendance->user->name ?? 'karyawan' }}">
                                                 <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-in']) }}"
-                                                     alt="Foto Masuk" class="rounded-3 border"
-                                                     style="width: 56px; height: 72px; object-fit: cover;"
+                                                     alt="Foto Masuk" class="rounded-3 border attendance-thumb"
                                                      onerror="this.closest('.photo-thumb-wrap').classList.add('photo-missing');">
                                             </button>
                                             <span class="text-muted small photo-missing-label">Tidak tersedia</span>
@@ -155,8 +154,7 @@
                                                     data-photo-title="Foto Pulang - {{ $attendance->user->name ?? 'Karyawan' }}"
                                                     aria-label="Lihat foto pulang {{ $attendance->user->name ?? 'karyawan' }}">
                                                 <img src="{{ route('attendance-photos.show', ['attendance' => $attendance, 'type' => 'check-out']) }}"
-                                                     alt="Foto Pulang" class="rounded-3 border"
-                                                     style="width: 56px; height: 72px; object-fit: cover;"
+                                                     alt="Foto Pulang" class="rounded-3 border attendance-thumb"
                                                      onerror="this.closest('.photo-thumb-wrap').classList.add('photo-missing');">
                                             </button>
                                             <span class="text-muted small photo-missing-label">Tidak tersedia</span>
@@ -232,6 +230,14 @@
     </div>
 
     <style>
+        .attendance-thumb {
+            display: block;
+            width: 56px;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+        }
+
         .photo-missing-label {
             display: none;
         }

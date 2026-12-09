@@ -101,27 +101,7 @@
                                 </td>
 
                                 <td>
-                                    @if (($attendance->verification_status ?? 'valid') === 'ditolak')
-                                        <span class="badge bg-dark rounded-pill px-3 py-2">
-                                            Ditolak
-                                        </span>
-                                    @elseif ($attendance->status === 'terlambat')
-                                        <span class="badge bg-danger rounded-pill px-3 py-2">
-                                            Terlambat
-                                        </span>
-                                    @elseif ($attendance->check_out_time)
-                                        <span class="badge badge-soft-success rounded-pill px-3 py-2">
-                                            Selesai
-                                        </span>
-                                    @elseif ($attendance->check_in_time)
-                                        <span class="badge badge-soft-warning rounded-pill px-3 py-2">
-                                            Belum Check-out
-                                        </span>
-                                    @else
-                                        <span class="badge bg-secondary rounded-pill px-3 py-2">
-                                            Belum Check-in
-                                        </span>
-                                    @endif
+                                    @include('partials.attendance-status-badge', ['attendance' => $attendance])
                                 </td>
 
                                 <td>
@@ -167,27 +147,7 @@
                             </div>
 
                             <div>
-                                @if (($attendance->verification_status ?? 'valid') === 'ditolak')
-                                    <span class="badge bg-dark rounded-pill px-3 py-2">
-                                        Ditolak
-                                    </span>
-                                @elseif ($attendance->status === 'terlambat')
-                                    <span class="badge bg-danger rounded-pill px-3 py-2">
-                                        Terlambat
-                                    </span>
-                                @elseif ($attendance->check_out_time)
-                                    <span class="badge badge-soft-success rounded-pill px-3 py-2">
-                                        Selesai
-                                    </span>
-                                @elseif ($attendance->check_in_time)
-                                    <span class="badge badge-soft-warning rounded-pill px-3 py-2">
-                                        Belum Check-out
-                                    </span>
-                                @else
-                                    <span class="badge bg-secondary rounded-pill px-3 py-2">
-                                        Belum Check-in
-                                    </span>
-                                @endif
+                                @include('partials.attendance-status-badge', ['attendance' => $attendance])
                             </div>
                         </div>
 
