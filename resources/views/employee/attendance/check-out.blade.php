@@ -199,7 +199,7 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            height: 47%;
+            height: 50%;
             width: auto;
             aspect-ratio: 3 / 4;
             transform: translate(-50%, -50%);
