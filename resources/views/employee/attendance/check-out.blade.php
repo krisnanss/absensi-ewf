@@ -53,8 +53,9 @@
                         <canvas id="canvas" style="display: none;"></canvas>
                         <img id="preview" style="display: none;" alt="Preview Foto">
                         <div class="face-guide" id="faceGuide" aria-hidden="true">
-                            <div class="face-frame"></div>
-                            <p class="face-guide-text">Posisikan wajah di dalam bingkai</p>
+                            <div class="photo-frame-guide"></div>
+                            <div class="head-guide"></div>
+                            <p class="face-guide-text">Arahkan wajah ke kamera dan pastikan bahu ikut terlihat.</p>
                         </div>
                     </div>
 
@@ -195,13 +196,63 @@
             display: flex;
         }
 
-        .face-frame {
-            height: min(76%, 280px);
+        .photo-frame-guide {
+            position: absolute;
+            height: min(76%, 276px);
             aspect-ratio: 3 / 4;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             box-sizing: border-box;
-            border: 3px solid rgba(255, 255, 255, 0.95);
-            border-radius: 50%;
-            box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.58);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+                0 8px 24px rgba(0, 0, 0, 0.35);
+            background: rgba(2, 6, 23, 0.18);
+        }
+
+        .photo-frame-guide::after {
+            content: "";
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            width: 72px;
+            height: 8px;
+            transform: translateX(-50%);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+        }
+
+        .camera-box::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(
+                ellipse 78% 70% at 50% 50%,
+                rgba(2, 6, 23, 0) 36%,
+                rgba(2, 6, 23, 0.42) 72%,
+                rgba(2, 6, 23, 0.66) 100%
+            );
+        }
+
+        .camera-box.camera-active::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0));
+            opacity: 0;
+            transition: opacity 260ms ease;
+        }
+
+        .camera-box.camera-active::after {
+            opacity: 1;
+            transition: opacity 420ms ease;
         }
 
         .face-guide-text {
@@ -210,6 +261,7 @@
             right: 16px;
             bottom: 14px;
             margin: 0;
+            z-index: 4;
             color: #fff;
             font-size: 0.95rem;
             font-weight: 600;
@@ -234,7 +286,7 @@
         const canvas = document.getElementById('canvas');
         const preview = document.getElementById('preview');
         const cameraBox = document.getElementById('cameraBox');
-        const faceFrame = document.querySelector('.face-frame');
+        const photoFrame = document.querySelector('.photo-frame-guide');
 
         const startCameraBtn = document.getElementById('startCamera');
         const capturePhotoBtn = document.getElementById('capturePhoto');
@@ -303,7 +355,7 @@
             }
 
             const cameraRect = cameraBox.getBoundingClientRect();
-            const frameRect = faceFrame.getBoundingClientRect();
+            const frameRect = photoFrame.getBoundingClientRect();
             const coverScale = Math.max(
                 cameraRect.width / video.videoWidth,
                 cameraRect.height / video.videoHeight
