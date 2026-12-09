@@ -192,8 +192,9 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 24%;
-            height: 75%;
+            height: 74%;
+            width: auto;
+            aspect-ratio: 3 / 4;
             transform: translate(-50%, -50%);
             box-sizing: border-box;
             border: 3px solid rgba(255, 255, 255, 0.95);
