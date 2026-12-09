@@ -45,8 +45,10 @@
             align-items: center;
             justify-content: center;
             width: 100%;
+            max-width: 220px;
+            margin: 0 auto;
             aspect-ratio: 3 / 4;
-            max-height: 480px;
+            max-height: 320px;
             overflow: hidden;
             border: 1px solid var(--border, #e5e7eb);
             border-radius: 18px;
@@ -72,6 +74,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 30%;
         }
 
         .attendance-photo-placeholder {
@@ -140,6 +143,7 @@
 
         @media (max-width: 767.98px) {
             .attendance-photo-frame {
+                max-width: 200px;
                 max-height: none;
                 border-radius: 16px;
             }

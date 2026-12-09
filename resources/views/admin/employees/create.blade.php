@@ -51,17 +51,17 @@
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Jabatan</label>
-                        <input type="text" name="position" class="form-control rounded-4" value="{{ old('position') }}" placeholder="Contoh: Staff Marketing">
+                        <input type="text" name="position" class="form-control rounded-4" value="{{ old('position') }}" placeholder="Contoh: Staff Marketing" required>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Nomor Telepon</label>
-                        <input type="text" name="phone" class="form-control rounded-4" value="{{ old('phone') }}" placeholder="Contoh: 08123456789">
+                        <input type="text" name="phone" class="form-control rounded-4" value="{{ old('phone') }}" placeholder="Contoh: 08123456789" required>
                     </div>
 
                     <div class="col-md-12">
                         <label class="form-label fw-semibold">Alamat</label>
-                        <textarea name="address" class="form-control rounded-4" rows="4" placeholder="Masukkan alamat">{{ old('address') }}</textarea>
+                        <textarea name="address" class="form-control rounded-4" rows="4" placeholder="Masukkan alamat" required>{{ old('address') }}</textarea>
                     </div>
                 </div>
 

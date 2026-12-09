@@ -59,9 +59,9 @@ class EmployeeController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6'],
-            'position' => ['nullable', 'string', 'max:100'],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'address' => ['nullable', 'string'],
+            'position' => ['required', 'string', 'max:100'],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string'],
         ], [
             'division_id.required' => 'Divisi wajib dipilih.',
             'name.required' => 'Nama karyawan wajib diisi.',
@@ -69,6 +69,9 @@ class EmployeeController extends Controller
             'email.unique' => 'Email sudah digunakan.',
             'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal 6 karakter.',
+            'position.required' => 'Jabatan wajib diisi.',
+            'phone.required' => 'Nomor telepon wajib diisi.',
+            'address.required' => 'Alamat wajib diisi.',
         ]);
 
         DB::transaction(function () use ($request) {
